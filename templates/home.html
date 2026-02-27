@@ -4,21 +4,19 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <title>Login</title>
-    <link rel="stylesheet" href="{%static 'style.css'%}">
+     <title>Home</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
   </head>
   <body>
     <div class="center">
-   <h1>this is home page<h1>
-   
-{%if request.user.is_authenticated%}
-    <p>welcome {{request.user.username}}</p>
-    <a href="{% url 'logout' %}">Logout</a>
-
-    {%else%}
-     <p>welcome to our website</p>
-     <a href="{% url 'login' %}">Login</a>
-     {%endif%}
+   <h1>this is home page</h1>
+      {% if jwt_user %}
+      <p>welcome {{ jwt_user.username }}</p>
+      <a href="{% url 'logout' %}">Logout</a>
+      {% else %}
+      <p>welcome to our website</p>
+      <a href="{% url 'login' %}">Login</a>
+      {% endif %}
 
     </div>
 
